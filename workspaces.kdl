@@ -1,0 +1,84 @@
+// --- Named workspaces ---
+workspace "Default" {
+	open-on-output "LG Electronics LG TV SSCR2 0x01010101"
+}
+workspace "Tools" {
+	open-on-output "LG Electronics LG TV SSCR2 0x01010101"
+}
+workspace "Media" {
+	open-on-output "LG Electronics LG TV SSCR2 0x01010101"
+}
+workspace "Backlog" {
+	open-on-output "LG Electronics LG TV SSCR2 0x01010101"
+}
+workspace "Default (LG Ultra)" {
+    open-on-output "LG Electronics LG Ultra HD 0x0004AE6D"
+}
+
+// --- Auto-assign windows to workspaces ---
+// Get exact app-id/title via: niri msg pick-window
+
+// ===== Tools =====
+window-rule {
+    // Ardour
+    match app-id="^ardour"
+    open-on-workspace "Tools"
+}
+
+window-rule {
+    // qpwgraph
+    match app-id="^qpwgraph$"
+    open-on-workspace "Tools"
+}
+
+window-rule {
+    // OpenSnitch
+    match app-id="opensnitch"
+    open-on-workspace "Tools"
+}
+
+// ==== Media ====
+
+window-rule {
+    // Steam
+    match app-id="steam"
+    open-on-workspace "Media"
+}
+
+window-rule {
+    // Brave: Youtube
+    match app-id="brave" title="youtube"
+    open-on-workspace "Media"
+}
+
+// ==== Backlog ====
+
+window-rule {
+    // Brave: catch-all
+    match app-id="brave" at-startup=true
+    exclude title="Home Assistant"
+	exclude app-id="brave-blpeoihielmbncpbhbjkblkljflmmeii-Default"
+    open-on-workspace "Backlog"
+}
+
+
+// ===== Media (LG Ultra) =====
+window-rule {
+    // Pear Desktop
+    match app-id="pear_music"
+    match app-id=r#"^com\.github\.th_ch\.youtube_music$"#
+    open-on-workspace "Media (LG Ultra)"
+}
+
+window-rule {
+    // Discord
+    match app-id="^discord$"
+    open-on-workspace "Media (LG Ultra)"
+}
+
+window-rule {
+	// Brave: Home Assistant PWA
+	match app-id="brave-blpeoihielmbncpbhbjkblkljflmmeii-Default"
+    match app-id="brave" title="Home Assistant"
+    open-on-workspace "Media (LG Ultra)"
+}
